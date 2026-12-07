@@ -6,7 +6,7 @@
 
 ## Запуск
 
-Скачайте [PIVAC BETA.exe из последнего релиза](https://github.com/codboy-labs/PIVAC-BETA/releases/latest/download/PIVAC%20BETA.exe) и откройте его. Python и отдельная установка ADB не требуются.
+Скачайте [PIVAC.BETA.exe из релиза 1.0.0-beta.1](https://github.com/codboy-labs/PIVAC-BETA/releases/download/v1.0.0-beta.1/PIVAC.BETA.exe) и откройте его. Python и отдельная установка ADB не требуются.
 
 Для просмотра главного меню без шлема нажмите **«Доступ для разработчика»** в правом нижнем углу стартового экрана и введите PIN **2491**. В этом режиме PIVAC явно показывает, что Quest не подключён. Проверка ADB и установка приложений по-прежнему требуют реального подключённого шлема.
 
