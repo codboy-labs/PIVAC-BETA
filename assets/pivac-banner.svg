@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">PIVAC BETA</title>
+  <desc id="desc">A colorful purple and teal banner for the Meta Quest companion app PIVAC.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16134b"/>
+      <stop offset="0.55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#087e8b"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#80ffdb"/>
+      <stop offset="1" stop-color="#63c7ff"/>
+    </linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" fill="none" stroke="#dffaff" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="360" rx="30" fill="url(#background)"/>
+  <rect width="1200" height="360" rx="30" fill="url(#grid)"/>
+  <circle cx="1070" cy="74" r="205" fill="#80ffdb" fill-opacity=".08"/>
+  <circle cx="820" cy="352" r="178" fill="#c4b5fd" fill-opacity=".11"/>
+  <path d="M0 300C190 245 335 365 532 302s315-129 505-62 111 57 163 41" fill="none" stroke="#8ef9e4" stroke-opacity=".38" stroke-width="3"/>
+  <path d="M0 324C188 270 336 390 535 326s312-126 501-59 111 55 164 39" fill="none" stroke="#d8d1ff" stroke-opacity=".28" stroke-width="2"/>
+  <text x="76" y="126" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="3">PIVAC</text>
+  <text x="82" y="167" fill="#c8fff3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">PERSONAL IMMERSIVE VR ASSISTANT &amp; COMPANION</text>
+  <text x="82" y="207" fill="#f3f5ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21">A companion for Meta Quest 2, Quest 3 and Quest 3S</text>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="82" y="242" width="164" height="42" rx="21" fill="#10143d" fill-opacity=".56" stroke="#a5f3fc" stroke-opacity=".75"/>
+    <text x="164" y="269" fill="#d9fffa">WINDOWS 10 / 11</text>
+    <rect x="258" y="242" width="116" height="42" rx="21" fill="#10143d" fill-opacity=".56" stroke="#c4b5fd" stroke-opacity=".8"/>
+    <text x="316" y="269" fill="#f0eaff">QUEST 2</text>
+    <rect x="386" y="242" width="116" height="42" rx="21" fill="#10143d" fill-opacity=".56" stroke="#c4b5fd" stroke-opacity=".8"/>
+    <text x="444" y="269" fill="#f0eaff">QUEST 3</text>
+    <rect x="514" y="242" width="126" height="42" rx="21" fill="#10143d" fill-opacity=".56" stroke="#c4b5fd" stroke-opacity=".8"/>
+    <text x="577" y="269" fill="#f0eaff">QUEST 3S</text>
+    <rect x="82" y="301" width="188" height="34" rx="17" fill="#ffe066"/>
+    <text x="176" y="323" fill="#292450">BETA · 1.0.0-beta.1</text>
+  </g>
+  <g transform="translate(790 78)">
+    <path d="M52 67C58 35 87 16 127 16h111c40 0 69 19 75 51l14 92c4 26-15 45-39 41l-45-8H122l-45 8c-24 4-43-15-39-41z" fill="#111631" stroke="#a5f3fc" stroke-width="7"/>
+    <path d="M53 82 20 60M350 82l33-22" fill="none" stroke="#8ef9e4" stroke-width="11" stroke-linecap="round"/>
+    <rect x="85" y="75" width="91" height="77" rx="27" fill="url(#lens)" fill-opacity=".95"/>
+    <rect x="209" y="75" width="91" height="77" rx="27" fill="url(#lens)" fill-opacity=".95"/>
+    <path d="M181 112h22" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+    <path d="M102 91h57M226 91h57" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="165" cy="193" r="5" fill="#ffe066"/>
+    <circle cx="200" cy="193" r="5" fill="#80ffdb"/>
+  </g>
+  <text x="974" y="316" text-anchor="middle" fill="#e2e8ff" fill-opacity=".86" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="2">READY FOR YOUR QUEST</text>
+</svg>
