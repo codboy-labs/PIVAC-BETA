@@ -9,6 +9,8 @@
   &nbsp;•&nbsp; 🌐 Русский / English
 </p>
 
+<p align="center">🇷🇺 Русский &nbsp;|&nbsp; <a href="README.en.md">🇬🇧 English</a></p>
+
 # PIVAC BETA
 
 **Personal Immersive VR Assistant & Companion** — помощник для владельцев Meta Quest 2, Quest 3 и Quest 3S.
@@ -39,7 +41,7 @@ APK-проверки не доказывают безопасность прил
 ## 🧪 Тесты
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v
 ```
 
 ## 🛠️ Пересборка EXE
@@ -53,4 +55,3 @@ python -m PyInstaller --noconfirm --clean "PIVAC BETA.spec"
 ## ⚖️ Лицензия
 
 MIT-лицензия в [LICENSE](LICENSE) распространяется на код и документацию PIVAC, за исключением компонентов со своими условиями. Перед повторным использованием проверьте [описание сторонних компонентов и области лицензии](THIRD-PARTY-NOTICES.md).
-
