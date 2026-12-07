@@ -40,7 +40,7 @@ Uninstalling apps, enabling Wi-Fi ADB, and copying OBB files each require separa
 ## 🧪 Tests
 
 ```powershell
-.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 ## 🛠️ Rebuilding the EXE
