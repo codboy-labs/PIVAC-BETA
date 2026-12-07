@@ -41,7 +41,7 @@ APK-проверки не доказывают безопасность прил
 ## 🧪 Тесты
 
 ```powershell
-.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 ## 🛠️ Пересборка EXE
