@@ -21,7 +21,17 @@ def main() -> int:
     app.setStyleSheet(APP_STYLESHEET)
 
     settings = SettingsStore()
-    catalog = TranslationCatalog()
+    try:
+        catalog = TranslationCatalog()
+    except (OSError, ValueError) as error:
+        from PySide6.QtWidgets import QMessageBox
+
+        QMessageBox.critical(
+            None,
+            "PIVAC could not start / Ошибка запуска PIVAC",
+            f"Translation catalog error: {error}",
+        )
+        return 1
     window = MainWindow(catalog=catalog, settings=settings)
     window.show()
     return app.exec()

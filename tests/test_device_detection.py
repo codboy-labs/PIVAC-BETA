@@ -74,14 +74,24 @@ R58M001 device product:eureka model:Quest_3 device:eureka transport_id:5
             root = Path(directory)
             sdk_adb = root / "sdk" / "platform-tools" / "adb.exe"
             custom_adb = root / "custom" / "adb.exe"
+            bundled_adb = root / "meipass" / "platform-tools" / "adb.exe"
             sdk_adb.parent.mkdir(parents=True)
             custom_adb.parent.mkdir(parents=True)
+            bundled_adb.parent.mkdir(parents=True)
             sdk_adb.write_bytes(b"test placeholder")
             custom_adb.write_bytes(b"test placeholder")
+            bundled_adb.write_bytes(b"test placeholder")
             from_sdk = find_adb(environ={"ANDROID_SDK_ROOT": str(sdk_adb.parents[1]), "PATH": ""})
             configured = find_adb(str(custom_adb), {"PATH": ""})
             self.assertEqual(from_sdk, sdk_adb.resolve())
             self.assertEqual(configured, custom_adb.resolve())
+
+            from unittest.mock import patch
+
+            with patch("pivac.modules.connection_manager.device_detection.sys._MEIPASS", str(root / "meipass"), create=True):
+                found_meipass = find_adb(environ={"PATH": "", "LOCALAPPDATA": str(root / "empty")})
+                # Either user SDK doesn't exist and _MEIPASS is picked before repo fallback
+                self.assertEqual(found_meipass, bundled_adb.resolve())
 
 
 if __name__ == "__main__":

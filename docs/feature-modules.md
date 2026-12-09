@@ -11,6 +11,7 @@
 - Smart Match compares APK native ABI directories with the selected Quest's reported ABI list before installation confirmation.
 - Verify calculates the selected APK's SHA-256 locally, lets the user copy it, and compares it with a publisher-provided hash. The file is not uploaded.
 - APK installation requires one online supported Quest and a separate confirmation dialog.
+- `Quest tools` (`Toolbox`) provides third-party app listing and confirmed uninstall (blocking system/Meta packages and re-verifying the Quest serial), local-LAN Wi-Fi ADB enable/connect/disconnect, confirmed `.obb` folder creation and file push, PNG screenshots via `adb exec-out`, and extended battery/RAM/storage/SDK diagnostics with temperature and storage hints.
 - Developer access opens the main menu without a headset and labels the session as not connected.
 - Community directory opens verified resources after a click and supports user-added links.
 

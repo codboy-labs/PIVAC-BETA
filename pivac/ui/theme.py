@@ -3,7 +3,7 @@
 APP_STYLESHEET = """
 QWidget {
     color: #E8ECF8;
-    font-family: "Segoe UI";
+    font-family: "Segoe UI", "Inter", "DejaVu Sans", sans-serif;
     font-size: 10pt;
 }
 QMainWindow, QWidget#Root { background: #070A13; }
@@ -105,6 +105,17 @@ QLineEdit {
 }
 QLineEdit:focus { border-color: #63DDF5; }
 QLineEdit:disabled { color: #58647D; background: #0B101B; border-color: #1B2436; }
+QListWidget {
+    background: #0B1120; color: #E8ECF8; border: 1px solid #29344D;
+    border-radius: 8px; padding: 6px; outline: none;
+}
+QListWidget::item {
+    padding: 7px 10px; border-radius: 6px;
+}
+QListWidget::item:hover { background: #152038; }
+QListWidget::item:selected {
+    color: #FFFFFF; background: #2D1F54; border: 1px solid #8A4DFF;
+}
 QScrollArea { border: none; background: transparent; }
 QScrollArea > QWidget > QWidget { background: transparent; }
 QProgressBar { background: #0B1020; border: 1px solid #202A41; border-radius: 4px; }

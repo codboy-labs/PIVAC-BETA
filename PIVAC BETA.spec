@@ -93,7 +93,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='PIVAC BETA',
+    name='PIVAC.BETA',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

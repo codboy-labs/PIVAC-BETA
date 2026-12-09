@@ -1,6 +1,28 @@
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+
+# Virtual environments
 .venv/
+venv/
+env/
+
+# Build & PyInstaller
 build/
 dist/
 
+# Test & linter caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

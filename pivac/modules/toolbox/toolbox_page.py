@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import QProcess
+from PySide6.QtCore import QProcess, QTimer
 from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
@@ -68,6 +68,9 @@ class ToolboxPage(QWidget):
         self.process.readyReadStandardError.connect(self._read_stderr)
         self.process.finished.connect(self._on_process_finished)
         self.process.errorOccurred.connect(self._on_process_error)
+        self.timeout_timer = QTimer(self)
+        self.timeout_timer.setSingleShot(True)
+        self.timeout_timer.timeout.connect(self._on_process_timeout)
         self._build()
         self.set_language(language)
 
@@ -119,17 +122,21 @@ class ToolboxPage(QWidget):
         self.wireless_ip_label = QLabel()
         self.wireless_ip_edit = QLineEdit()
         self.wireless_ip_edit.setPlaceholderText(self.t("toolbox.wireless.ip_placeholder"))
+        self.wireless_ip_edit.textChanged.connect(self._sync_buttons)
         ip_row = QHBoxLayout()
         ip_row.addWidget(self.wireless_ip_label)
         ip_row.addWidget(self.wireless_ip_edit, 1)
         self.wireless_enable_button = QPushButton()
         self.wireless_enable_button.setObjectName("PrimaryButton")
         self.wireless_enable_button.clicked.connect(lambda: self._begin("wireless_enable"))
+        self.wireless_connect_button = QPushButton()
+        self.wireless_connect_button.clicked.connect(self._connect_wireless)
         self.wireless_disconnect_button = QPushButton()
         self.wireless_disconnect_button.clicked.connect(self._disconnect_wireless)
         wireless_layout.addLayout(ip_row)
         wireless_buttons = QHBoxLayout()
         wireless_buttons.addWidget(self.wireless_enable_button)
+        wireless_buttons.addWidget(self.wireless_connect_button)
         wireless_buttons.addWidget(self.wireless_disconnect_button)
         wireless_buttons.addStretch(1)
         wireless_layout.addLayout(wireless_buttons)
@@ -177,6 +184,7 @@ class ToolboxPage(QWidget):
             self.apps_refresh_button,
             self.apps_uninstall_button,
             self.wireless_enable_button,
+            self.wireless_connect_button,
             self.wireless_disconnect_button,
             self.obb_choose_button,
             self.obb_copy_button,
@@ -219,14 +227,15 @@ class ToolboxPage(QWidget):
         ):
             label.setText(self.t(label.property("translation_key")))
         self.apps_refresh_button.setText(self.t("toolbox.apps.refresh"))
-        self.apps_uninstall_button.setText(self.t("apps.uninstall"))
+        self.apps_uninstall_button.setText(self.t("toolbox.apps.uninstall"))
         self.apps_empty.setText(self.t("apps.empty"))
         self.wireless_ip_label.setText(self.t("toolbox.wireless.ip_label"))
         self.wireless_ip_edit.setPlaceholderText(self.t("toolbox.wireless.ip_placeholder"))
         self.wireless_enable_button.setText(self.t("wireless.enable"))
+        self.wireless_connect_button.setText(self.t("toolbox.wireless.connect"))
         self.wireless_disconnect_button.setText(self.t("toolbox.wireless.disconnect"))
         self.obb_choose_button.setText(self.t("obb.choose"))
-        self.obb_copy_button.setText(self.t("obb.copy"))
+        self.obb_copy_button.setText(self.t("toolbox.obb.copy_button"))
         self.screenshot_button.setText(self.t("screenshot.take"))
         self.info_button.setText(self.t("toolbox.info.run"))
         self.status.setText(self.t(self.status_key, **self.status_values))
@@ -256,14 +265,14 @@ class ToolboxPage(QWidget):
 
     def _sync_buttons(self, *_args) -> None:
         busy = self.process.state() != QProcess.ProcessState.NotRunning
+        has_ip = bool(self.wireless_ip_edit.text().strip())
         self.apps_refresh_button.setEnabled(not busy)
         self.apps_uninstall_button.setEnabled(
             not busy and self.apps_list.currentItem() is not None
         )
         self.wireless_enable_button.setEnabled(not busy)
-        self.wireless_disconnect_button.setEnabled(
-            not busy and bool(self.wireless_ip_edit.text().strip())
-        )
+        self.wireless_connect_button.setEnabled(not busy and has_ip)
+        self.wireless_disconnect_button.setEnabled(not busy and has_ip)
         self.obb_choose_button.setEnabled(not busy)
         self.obb_copy_button.setEnabled(not busy and self.selected_obb is not None)
         self.screenshot_button.setEnabled(not busy)
@@ -530,7 +539,21 @@ class ToolboxPage(QWidget):
             return
         self._start_process("wireless_tcpip", arguments)
 
+    def _connect_wireless(self) -> None:
+        if self.process.state() != QProcess.ProcessState.NotRunning:
+            return
+        if not self._find_adb():
+            return
+        try:
+            arguments = wireless.build_connect_arguments(self.wireless_ip_edit.text())
+        except ValueError:
+            self._set_status("wireless.failed")
+            return
+        self._start_process("wireless_connect", arguments)
+
     def _disconnect_wireless(self) -> None:
+        if self.process.state() != QProcess.ProcessState.NotRunning:
+            return
         if not self._find_adb():
             return
         try:
@@ -711,8 +734,29 @@ class ToolboxPage(QWidget):
             lines.extend(self.t(f"toolbox.hint.{hint}") for hint in hints)
         self.info_result.setText("\n".join(lines))
 
-    def _on_process_error(self, _error: QProcess.ProcessError) -> None:
+    def _on_process_timeout(self) -> None:
         stage = self.stage
+        self.stage = ""
+        if self.process.state() != QProcess.ProcessState.NotRunning:
+            self.process.kill()
+        if stage.startswith("info:"):
+            self._collect_info(stage.partition(":")[2], "")
+            return
+        if stage == "devices":
+            self._clear_pending_uninstall()
+        if stage == "wireless_connect":
+            self._set_status("wireless.timeout")
+        elif stage == "obb_push":
+            self._set_status("obb.failed")
+        else:
+            self._set_status("connection.timeout")
+        self._set_busy(False)
+
+    def _on_process_error(self, _error: QProcess.ProcessError) -> None:
+        self.timeout_timer.stop()
+        stage = self.stage
+        if not stage:
+            return
         self.stage = ""
         if stage.startswith("info:"):
             self._collect_info(stage.partition(":")[2], "")

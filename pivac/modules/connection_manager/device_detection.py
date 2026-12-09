@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import sys
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -100,38 +101,68 @@ def classify_adb_devices(output: str) -> DeviceScanResult:
     return DeviceScanResult(DeviceScanStatus.NO_DEVICE)
 
 
+def _adb_executable_names() -> tuple[str, ...]:
+    return ("adb.exe",) if os.name == "nt" else ("adb", "adb.exe")
+
+
+def is_valid_adb_executable(path: Path) -> bool:
+    """Return True when `path` is an existing ADB binary for the current OS."""
+    try:
+        return path.name.casefold() in _adb_executable_names() and path.is_file()
+    except OSError:
+        return False
+
+
 def find_adb(
     configured_path: str | None = None,
     environ: dict[str, str] | None = None,
 ) -> Path | None:
     """Find an existing adb executable without downloading or installing it."""
     env = os.environ if environ is None else environ
+    exe_names = _adb_executable_names()
     candidates: list[Path] = []
     if configured_path:
         candidates.append(Path(configured_path))
 
-    path_match = shutil.which("adb", path=env.get("PATH"))
-    if path_match:
-        candidates.append(Path(path_match))
+    for exe_name in exe_names:
+        path_match = shutil.which(exe_name, path=env.get("PATH"))
+        if path_match:
+            candidates.append(Path(path_match))
 
     for variable in ("ANDROID_SDK_ROOT", "ANDROID_HOME"):
         sdk_root = env.get(variable)
         if sdk_root:
-            candidates.append(Path(sdk_root) / "platform-tools" / "adb.exe")
+            for exe_name in exe_names:
+                candidates.append(Path(sdk_root) / "platform-tools" / exe_name)
 
     local_app_data = env.get("LOCALAPPDATA")
     if local_app_data:
-        candidates.append(Path(local_app_data) / "Android" / "Sdk" / "platform-tools" / "adb.exe")
+        for exe_name in exe_names:
+            candidates.append(Path(local_app_data) / "Android" / "Sdk" / "platform-tools" / exe_name)
 
     home = Path.home()
-    candidates.append(home / "AppData" / "Local" / "Android" / "Sdk" / "platform-tools" / "adb.exe")
+    for exe_name in exe_names:
+        candidates.append(home / "AppData" / "Local" / "Android" / "Sdk" / "platform-tools" / exe_name)
+        candidates.append(home / "Android" / "Sdk" / "platform-tools" / exe_name)
+
+    bundle_root = getattr(sys, "_MEIPASS", None)
+    if bundle_root:
+        for exe_name in exe_names:
+            candidates.append(Path(bundle_root) / "platform-tools" / exe_name)
+    if getattr(sys, "frozen", False):
+        exe_dir = Path(sys.executable).resolve().parent
+        for exe_name in exe_names:
+            candidates.append(exe_dir / "platform-tools" / exe_name)
+
     # Keep a portable, project-local Android Platform Tools copy as a fallback.
-    bundled_adb = Path(__file__).resolve().parents[3] / "platform-tools" / "adb.exe"
-    candidates.append(bundled_adb)
+    project_root = Path(__file__).resolve().parents[3]
+    for exe_name in exe_names:
+        candidates.append(project_root / "platform-tools" / exe_name)
+
     for candidate in candidates:
-        try:
-            if candidate.name.casefold() == "adb.exe" and candidate.is_file():
+        if is_valid_adb_executable(candidate):
+            try:
                 return candidate.resolve()
-        except OSError:
-            continue
+            except OSError:
+                continue
     return None

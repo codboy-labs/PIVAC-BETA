@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 
 from PySide6.QtCore import QProcess, QTimer, Qt, Signal
 from PySide6.QtWidgets import (
@@ -21,6 +22,7 @@ from pivac.modules.connection_manager.device_detection import (
     DeviceScanStatus,
     classify_adb_devices,
     find_adb,
+    is_valid_adb_executable,
 )
 
 
@@ -228,16 +230,21 @@ class WelcomePage(QWidget):
                 self._render_language()
 
     def _choose_adb(self) -> None:
+        file_filter = (
+            "ADB executable (adb.exe)"
+            if os.name == "nt"
+            else "ADB executable (adb adb.exe);;All files (*)"
+        )
         file_name, _selected_filter = QFileDialog.getOpenFileName(
             self,
             self.t("welcome.adb_dialog_title"),
             "",
-            "ADB executable (adb.exe)",
+            file_filter,
         )
         if not file_name:
             return
         path = Path(file_name)
-        if path.name.casefold() != "adb.exe" or not path.is_file():
+        if not is_valid_adb_executable(path):
             self.status_key = "welcome.status_invalid_adb"
             self._render_language()
             return

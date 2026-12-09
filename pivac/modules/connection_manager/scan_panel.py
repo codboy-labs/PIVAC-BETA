@@ -248,7 +248,13 @@ class DeviceScanPanel(QFrame):
             DeviceScanStatus.OFFLINE: "connection.offline",
             DeviceScanStatus.UNSUPPORTED: "connection.unsupported",
         }
-        if diagnostic.scan.status == DeviceScanStatus.SUPPORTED:
+        supported_count = sum(
+            device.state == "device" and bool(identify_quest_model(device.model))
+            for device in diagnostic.devices
+        )
+        if diagnostic.scan.status == DeviceScanStatus.SUPPORTED and supported_count > 1:
+            self._set_status("ready.state_multiple")
+        elif diagnostic.scan.status == DeviceScanStatus.SUPPORTED:
             model_name = self.t(f"device.{diagnostic.scan.model_id}")
             self._set_status(status_keys[diagnostic.scan.status], model=model_name)
         else:

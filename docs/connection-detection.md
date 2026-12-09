@@ -20,4 +20,4 @@ PIVAC checks a saved `adb.exe` path, `PATH`, `ANDROID_SDK_ROOT`, `ANDROID_HOME`,
 
 ## Limits
 
-Detection uses the model description returned by ADB. Parser tests cover the common values `Quest_2`, `Quest_3`, and `Quest_3S`; no physical headset was available for hardware validation in this iteration. Connection and Diagnostics pages can repeat the read-only version/device-list check on demand. Automated Wi-Fi pairing is not part of this release.
+Detection uses the model description returned by ADB. Parser tests cover the common values `Quest_2`, `Quest_3`, and `Quest_3S`; no physical headset was available for hardware validation in this iteration. Connection and Diagnostics pages can repeat the read-only version/device-list check on demand. - Automated Wi-Fi pairing (Android 11+ QR/pairing code) is not part of this release; manual local Wi-Fi ADB (`adb tcpip 5555` + `adb connect`) is available in the **Quest tools** (`Toolbox`) section after a one-time USB authorization.

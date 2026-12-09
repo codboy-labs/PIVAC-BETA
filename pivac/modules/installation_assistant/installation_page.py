@@ -70,6 +70,9 @@ class InstallationPage(QWidget):
         self.process = QProcess(self)
         self.process.finished.connect(self._on_process_finished)
         self.process.errorOccurred.connect(self._on_process_error)
+        self.process_timeout = QTimer(self)
+        self.process_timeout.setSingleShot(True)
+        self.process_timeout.timeout.connect(self._on_process_timeout)
         self.hash_timer = QTimer(self)
         self.hash_timer.setInterval(5)
         self.hash_timer.timeout.connect(self._hash_next_chunk)
@@ -380,9 +383,11 @@ class InstallationPage(QWidget):
         self.stage = "scan"
         self.install_button.setEnabled(False)
         self._set_action_status("install.checking_device")
+        self.process_timeout.start(10_000)
         self.process.start(str(self.adb_path), ["devices", "-l"])
 
     def _on_process_finished(self, exit_code: int, _exit_status: QProcess.ExitStatus) -> None:
+        self.process_timeout.stop()
         if self.stage == "scan":
             self.stage = ""
             if exit_code != 0:
@@ -412,6 +417,7 @@ class InstallationPage(QWidget):
                 return
             self.stage = "device_abis"
             self._set_action_status("install.checking_abi")
+            self.process_timeout.start(10_000)
             self.process.start(str(self.adb_path), arguments)
             return
         if self.stage == "device_abis":
@@ -469,6 +475,7 @@ class InstallationPage(QWidget):
             return
         self.stage = "install"
         self._set_action_status("install.installing")
+        self.process_timeout.start(300_000)
         self.process.start(
             str(self.adb_path),
             build_install_arguments(self.pending_serial, self.apk_path),
@@ -490,7 +497,21 @@ class InstallationPage(QWidget):
             return self.t("install.smart_match_no_native")
         return self.t("install.smart_match_unknown")
 
+    def _on_process_timeout(self) -> None:
+        stage = self.stage
+        self.stage = ""
+        if self.process.state() != QProcess.ProcessState.NotRunning:
+            self.process.kill()
+        if stage == "device_abis":
+            self.pending_device_abis = ()
+            self._set_action_status("install.abi_check_unavailable")
+            self._confirm_install(self.pending_model)
+            return
+        self._set_action_status("connection.timeout")
+        self.install_button.setEnabled(self.apk_path is not None)
+
     def _on_process_error(self, _error: QProcess.ProcessError) -> None:
+        self.process_timeout.stop()
         if self.process.state() != QProcess.ProcessState.NotRunning:
             return
         stage = self.stage

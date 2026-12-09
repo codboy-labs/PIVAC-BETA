@@ -17,8 +17,6 @@ VRHOTSPOT_URL = "https://github.com/josethevrtech/VRhotspot"
 class ConnectionPage(QWidget):
     navigate = Signal(str)
 
-    navigate = Signal(str)
-
     def __init__(
         self,
         catalog: TranslationCatalog,

@@ -6,6 +6,7 @@
   <a href="https://github.com/codboy-labs/PIVAC-BETA/releases/tag/v1.0.0-beta.1">⬇️ Download PIVAC.BETA.exe · Beta 1.0.0</a>
   &nbsp;•&nbsp; 🪟 Windows 10/11
   &nbsp;•&nbsp; 🎮 Meta Quest 2 / 3 / 3S
+  &nbsp;•&nbsp; 🌐 English / Русский
 </p>
 
 <p align="center">🇬🇧 English &nbsp;|&nbsp; <a href="README.md">🇷🇺 Русский</a></p>

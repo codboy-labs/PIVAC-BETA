@@ -1,0 +1,15 @@
+name: Feature Request / Предложение функции
+description: Suggest an improvement for PIVAC / Предложить улучшение для PIVAC
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to add or improve? / Что вы хотите добавить или улучшить?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Use case / Зачем это нужно владельцу Quest?

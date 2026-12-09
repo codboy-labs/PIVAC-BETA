@@ -3,12 +3,24 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
 
 SUPPORTED_LANGUAGES = ("ru", "en")
-TRANSLATIONS_DIR = Path(__file__).with_name("translations")
+
+
+def _default_translations_dir() -> Path:
+    bundle_root = getattr(sys, "_MEIPASS", None)
+    if bundle_root:
+        bundled = Path(bundle_root) / "pivac" / "localization" / "translations"
+        if bundled.is_dir():
+            return bundled
+    return Path(__file__).with_name("translations")
+
+
+TRANSLATIONS_DIR = _default_translations_dir()
 
 
 class TranslationCatalog:

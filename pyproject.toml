@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pivac-beta"
+dynamic = ["version"]
+description = "Personal Immersive VR Assistant & Companion for Meta Quest 2, Quest 3, and Quest 3S."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "codboy-labs" }]
+keywords = ["vr", "meta-quest", "quest-2", "quest-3", "quest-3s", "adb", "pyside6"]
+dependencies = [
+    "PySide6>=6.6,<7.0",
+]
+
+[project.scripts]
+pivac = "pivac.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "pivac.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pivac*"]
+
+[tool.setuptools.package-data]
+"pivac.localization.translations" = ["*.json"]

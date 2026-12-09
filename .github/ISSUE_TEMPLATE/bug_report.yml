@@ -1,0 +1,43 @@
+name: Bug Report / Сообщение об ошибке
+description: Report a problem in PIVAC BETA / Сообщить о проблеме в PIVAC BETA
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за тестирование **PIVAC BETA**! Пожалуйста, не прикладывайте серийный номер вашего шлема — используйте кнопку **«Скопировать отчёт диагностики»** в приложении.
+  - type: dropdown
+    id: headset
+    attributes:
+      label: Headset model / Модель шлема
+      options:
+        - Meta Quest 2
+        - Meta Quest 3
+        - Meta Quest 3S
+        - No headset (Developer UI mode)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows version / Версия ОС
+      placeholder: "Windows 11 24H2 / Windows 10 22H2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги воспроизведения
+      placeholder: |
+        1. Открыл раздел...
+        2. Нажал...
+        3. Увидел ошибку...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: PIVAC Diagnostic Report / Отчёт диагностики PIVAC
+      description: Paste output from Diagnostics → Copy diagnostic report
+      render: text
