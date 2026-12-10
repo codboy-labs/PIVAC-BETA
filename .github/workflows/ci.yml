@@ -62,7 +62,7 @@ jobs:
           $hash = (Get-FileHash "dist/PIVAC.BETA.exe" -Algorithm SHA256).Hash
           Write-Host "PIVAC.BETA.exe SHA-256: $hash"
       - name: Upload built executable artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: PIVAC.BETA-windows-x64
           path: dist/PIVAC.BETA.exe
