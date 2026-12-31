@@ -21,7 +21,6 @@ Version: **1.0.0-beta.1**. This single-file Windows 10/11 application bundles AD
 
 Download [PIVAC.BETA.exe from the 1.0.0-beta.1 release](https://github.com/codboy-labs/PIVAC-BETA/releases/download/v1.0.0-beta.1/PIVAC.BETA.exe) and open it. Python and a separate ADB installation are not required.
 
-To view the main menu without a headset, click **Developer Access** in the lower-right corner of the start screen and enter PIN **2491**. In this mode, PIVAC clearly indicates that no Quest is connected. ADB checks and app installation still require a real, connected headset.
 
 ## ✨ Features
 

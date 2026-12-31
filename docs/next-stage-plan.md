@@ -9,7 +9,7 @@
 - APK archive inspection, native ABI comparison, and local SHA-256 verification against a user-provided hash.
 - APK installation after a separate confirmation.
 - RU/EN localization and verified community resources.
-- Developer access from the welcome screen with PIN `2491`; it opens the menu without a headset and clearly indicates that no Quest is connected.
+- Developer access from the welcome screen with a developer PIN; it opens the menu without a headset and clearly indicates that no Quest is connected.
 
 Developer access is a UI preview only. It does not simulate a headset, run ADB, or allow installation without an authorized Quest.
 
