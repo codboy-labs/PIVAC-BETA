@@ -12,7 +12,7 @@
 - **Explicit consent for device changes:** APK installation, app uninstallation, Wi-Fi ADB (`adb tcpip`), and OBB file copying each require a dedicated confirmation dialog and re-verify the connected Quest target.
 - **No shell interpolation:** All ADB invocations pass structured argument lists to `QProcess` rather than shell command strings, and serials, package names, and LAN IPv4 addresses are strictly validated.
 - **Local verification only:** APK archive preflight checks and SHA-256 digest calculations run locally offline. Note that a matching SHA-256 or matching ABI does **not** prove an APK is free of malware or signed by a trusted publisher.
-- **Developer UI Preview PIN:** The PIN (`2491`) documented in the README is intentionally public—it only previews the desktop UI in disconnected mode and does **not** bypass ADB authorization or unlock device operations.
+- **Developer UI Preview PIN:** The PIN is not documented in the README—it only previews the desktop UI in disconnected mode and does **not** bypass ADB authorization or unlock device operations.
 
 ## Reporting a Vulnerability / Сообщить об уязвимости
 
